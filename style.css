@@ -1,0 +1,413 @@
+/* Importação de Fonte */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+    --primary-color: #007bff; /* Azul vibrante */
+    --secondary-color: #f0f8ff; /* Azul claro/branco off-white */
+    --text-color: #333;
+    --border-radius: 8px;
+    --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: #f7f9fc; /* Fundo levemente azulado */
+}
+
+/* -------------------------------------
+   Geral / Utilities 
+------------------------------------- */
+
+.wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.page {
+    padding: 20px 0;
+    display: none; 
+    min-height: 60vh;
+}
+
+.active-page {
+    display: block;
+}
+
+/* Botões Padrão */
+.btn-primary, .btn-secondary, button:not(.social-btn) {
+    padding: 10px 15px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #ccc;
+    color: var(--text-color);
+}
+
+.btn-secondary:hover {
+    background-color: #bbb;
+}
+
+/* Formulários */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* -------------------------------------
+   Cabeçalho (Header)
+------------------------------------- */
+
+.site-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 0;
+    box-shadow: var(--box-shadow);
+}
+
+.site-header .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.8em;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.logo img {
+    width: 40px; 
+    height: 40px;
+    margin-right: 10px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: white;
+}
+
+/* Navegação Principal */
+.main-nav {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-link {
+    background: none;
+    color: white;
+    font-size: 1em;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+#logout-button {
+    background-color: #ff4d4d;
+    color: white;
+}
+#logout-button:hover {
+    background-color: #cc0000;
+}
+
+/* Barra de Pesquisa */
+.search-section {
+    display: flex;
+    flex-grow: 1;
+    max-width: 500px;
+    margin: 10px auto;
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+#product-search {
+    flex-grow: 1;
+    border: none;
+    padding: 10px 15px;
+    outline: none;
+    font-size: 1em;
+}
+
+#search-button {
+    background-color: #f3f4f6;
+    color: var(--primary-color);
+    padding: 10px 15px;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    border: none;
+    cursor: pointer;
+}
+
+#search-button:hover {
+    background-color: #e0e2e6;
+}
+
+/* -------------------------------------
+   Menu de Categorias
+------------------------------------- */
+
+.category-nav {
+    background-color: white;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+    margin-bottom: 20px;
+}
+
+.category-list {
+    display: flex;
+    justify-content: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    overflow-x: auto;
+}
+
+.category-item {
+    background: none;
+    color: var(--text-color);
+    padding: 8px 15px;
+    margin-right: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    white-space: nowrap; 
+    transition: background-color 0.2s;
+}
+
+.category-item.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.category-item:hover {
+    background-color: var(--secondary-color);
+}
+
+/* -------------------------------------
+   Grid de Produtos
+------------------------------------- */
+
+h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    transition: transform 0.2s;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.card-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-content h3 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    height: 40px; 
+    overflow: hidden;
+}
+
+.card-content p.price {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #ff4500;
+    margin-bottom: 15px;
+}
+
+.product-card button.add-to-cart {
+    width: 100%;
+    margin-top: 10px;
+    background-color: var(--primary-color);
+}
+
+/* -------------------------------------
+   Estilos de Login/Cadastro/Gestão/Carrinho
+------------------------------------- */
+
+.account-card, .management-card, .cart-summary {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+/* ESTILO CORRIGIDO: Torna os links de cadastro e recuperação mais visíveis */
+.toggle-link {
+    margin-top: 15px;
+    display: block;
+    cursor: pointer;
+    text-align: center;
+    
+    /* Aplica o estilo de botão primário do nosso tema (azul) */
+    background-color: var(--primary-color);
+    color: white !important; /* Força a cor branca do texto */
+    padding: 10px 15px;
+    border-radius: var(--border-radius);
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.1s;
+    text-decoration: none;
+}
+
+.toggle-link:hover {
+    background-color: #0056b3; /* Cor mais escura no hover */
+    text-decoration: none;
+}
+
+
+/* Carrinho */
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 4px;
+}
+
+.item-details {
+    flex-grow: 1;
+}
+
+.item-quantity input {
+    width: 60px;
+    text-align: center;
+    padding: 5px;
+}
+
+.cart-summary {
+    text-align: right;
+}
+
+/* -------------------------------------
+   Rodapé (Footer) 
+------------------------------------- */
+
+.site-footer {
+    background-color: var(--text-color);
+    color: white;
+    padding: 20px 15px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* -------------------------------------
+   Responsividade
+------------------------------------- */
+
+@media (max-width: 768px) {
+    .site-header .wrap {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .main-nav {
+        margin-top: 10px;
+        justify-content: center;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+    
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    .search-section {
+        max-width: 100%;
+        margin: 10px 0;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
