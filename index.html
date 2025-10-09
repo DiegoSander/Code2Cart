@@ -4,26 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Code2Cart - Seu E-commerce JS</title>
-    
-    <link rel="stylesheet" href="style.css"> 
-    
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-    
+
     <header class="site-header">
         <div class="wrap">
-            <h1 class="logo nav-link" data-page="home">Code2Cart</h1>
+            <h1 class="logo" data-page="home">Code2Cart</h1>
             <nav class="main-nav">
-                <a href="#" class="nav-link supplier-only" data-page="product-management">
-                    <i class="fas fa-box-open"></i> Gestão
-                </a>
-                <a href="#" class="nav-link" data-page="my-account">
-                    <i class="fas fa-user"></i> Conta
-                </a>
-                <a href="#" class="nav-link cart-link" data-page="cart">
-                    <i class="fas fa-shopping-cart"></i> Carrinho (<span id="cart-count">0</span>)
-                </a>
+                <a href="#" class="nav-link" data-page="project-vision"><i class="fas fa-eye"></i> Visão</a>
+                <a href="#" class="nav-link supplier-only" data-page="product-management"><i class="fas fa-box-open"></i> Gestão</a>
+                <a href="#" class="nav-link" data-page="my-account"><i class="fas fa-user"></i> Conta</a>
+                <a href="#" class="nav-link cart-link" data-page="cart"><i class="fas fa-shopping-cart"></i> Carrinho (<span id="cart-count">0</span>)</a>
                 <button id="logout-button" class="btn-secondary" style="display: none;">Sair</button>
             </nav>
         </div>
@@ -36,41 +29,50 @@
         </section>
 
         <nav class="category-nav">
-            <div class="category-list">
-                </div>
+            <div class="category-list"></div>
         </nav>
-        
+
         <div id="page-home" class="page active-page">
             <h2>Produtos em Destaque</h2>
-            <section id="product-list" class="product-grid">
-                </section>
+            <section id="product-list" class="product-grid"></section>
         </div>
 
         <div id="page-cart" class="page">
             <h2>Meu Carrinho</h2>
-            <section id="cart-items-container" class="cart-container">
-                </section>
+            <section id="cart-items-container"></section>
             <div class="cart-summary">
                 <strong>Total: R$ <span id="cart-total">0,00</span></strong>
                 <button id="checkout-button" class="btn-primary" disabled>Finalizar Compra</button>
             </div>
         </div>
 
-        <div id="page-my-account" class="page">
-            </div>
-
-        <div id="page-product-management" class="page">
-            </div>
-
+        <div id="page-project-vision" class="page"></div>
+        <div id="page-my-account" class="page"></div>
+        <div id="page-product-management" class="page"></div>
+        <div id="page-product-detail" class="page"></div>
     </main>
 
-    <footer class="site-footer">
-        <div class="wrap">
-            <p>&copy; 2025 Code2Cart E-commerce Simulado</p>
+    <footer id="main-footer">
+        <div class="wrap footer-sections">
+            <div>
+                <h4>Produtos</h4>
+                <p class="footer-link" data-page="home">Todos os Produtos</p>
+            </div>
+            <div>
+                <h4>Minha Conta</h4>
+                <p class="footer-link" data-page="my-account">Login / Cadastro</p>
+            </div>
+            <div>
+                <h4>Suporte</h4>
+                <p>Central de Ajuda</p>
+            </div>
+        </div>
+        <div class="site-footer-bottom wrap">
+            <p>&copy; 2025 Code2Cart. Todos os direitos reservados.</p>
         </div>
     </footer>
-    
-    <script src="script.js"></script>
 
+<div id="notification" class="notification"></div>
+    <script src="script.js"></script>
 </body>
 </html>
